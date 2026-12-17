@@ -12,8 +12,9 @@ module fifo #(
     output logic                  empty,
     output logic                  rd_valid,
     output logic [DATA_WIDTH-1:0]  data_out
-);
-
+);  
+    timeunit 1ns;
+    timeprecision 1ps;
     logic [DATA_WIDTH-1:0] mem [0:DEPTH-1];
     localparam int PTR_WIDTH = $clog2(DEPTH);
     localparam int COUNT_WIDTH = $clog2(DEPTH + 1);
