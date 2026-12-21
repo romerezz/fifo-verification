@@ -1,0 +1,11 @@
+package fifo_uvm_pkg;
+    timeunit 1ns;
+    timeprecision 1ps;
+
+    import uvm_pkg::*;
+
+    `include "uvm_macros.svh"
+    `include "fifo_item.svh"
+    `include "fifo_random_seq.svh"
+
+endpackage
