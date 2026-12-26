@@ -8,4 +8,6 @@ package fifo_uvm_pkg;
     `include "fifo_item.svh"
     `include "fifo_random_seq.svh"
     `include "fifo_driver.svh"
+    `include "fifo_observation.svh"
+    `include "fifo_monitor.svh"
 endpackage

@@ -5,7 +5,7 @@ class fifo_driver #(parameter int DATA_WIDTH = 8)
 
     virtual fifo_if #(DATA_WIDTH).drv vif;
 
-    function new(string name = "fifo_driver", uvm_component parent);
+    function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
 
