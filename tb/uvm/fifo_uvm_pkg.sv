@@ -7,5 +7,5 @@ package fifo_uvm_pkg;
     `include "uvm_macros.svh"
     `include "fifo_item.svh"
     `include "fifo_random_seq.svh"
-
+    `include "fifo_driver.svh"
 endpackage
