@@ -5,6 +5,7 @@ class fifo_monitor #(parameter int DATA_WIDTH = 8)
 
     virtual fifo_if #(DATA_WIDTH).mon vif;
     uvm_analysis_port #(fifo_observation #(DATA_WIDTH)) analysis_port;
+    event observation_published;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -42,7 +43,7 @@ class fifo_monitor #(parameter int DATA_WIDTH = 8)
             item.rd_valid = vif.rd_valid;  
 
             analysis_port.write(item);
-
+            -> observation_published;
         end
     endtask
 

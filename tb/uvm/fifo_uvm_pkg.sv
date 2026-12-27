@@ -4,6 +4,9 @@ package fifo_uvm_pkg;
 
     import uvm_pkg::*;
 
+    localparam int FIFO_DATA_WIDTH = `FIFO_CFG_DATA_WIDTH;
+    localparam int FIFO_DEPTH = `FIFO_CFG_DEPTH;
+
     `include "uvm_macros.svh"
     `include "fifo_item.svh"
     `include "fifo_random_seq.svh"
@@ -12,4 +15,6 @@ package fifo_uvm_pkg;
     `include "fifo_monitor.svh"
     `include "fifo_agent.svh"
     `include "fifo_env.svh"
+    `include "fifo_base_test.svh"
+    `include "fifo_random_test.svh"
 endpackage

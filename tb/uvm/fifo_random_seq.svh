@@ -17,7 +17,7 @@ class fifo_random_seq #(parameter int DATA_WIDTH = 8)
 
             start_item(item);
 
-            if (!item.randomize())
+            if (item.randomize() == 0)
                 `uvm_fatal("RAND_FAIL", "Randomization failed")
 
             finish_item(item);
