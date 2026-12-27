@@ -10,4 +10,5 @@ package fifo_uvm_pkg;
     `include "fifo_driver.svh"
     `include "fifo_observation.svh"
     `include "fifo_monitor.svh"
+    `include "fifo_agent.svh"
 endpackage
