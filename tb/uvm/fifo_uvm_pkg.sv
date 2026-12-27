@@ -11,4 +11,5 @@ package fifo_uvm_pkg;
     `include "fifo_observation.svh"
     `include "fifo_monitor.svh"
     `include "fifo_agent.svh"
+    `include "fifo_env.svh"
 endpackage
