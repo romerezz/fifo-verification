@@ -7,7 +7,7 @@ class fifo_env #(
 
     fifo_agent #(DATA_WIDTH) agent;
     fifo_scoreboard #(DATA_WIDTH, DEPTH) scoreboard;
-
+    fifo_coverage_subscriber #(DATA_WIDTH) coverage_subscriber;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -17,10 +17,14 @@ class fifo_env #(
         super.build_phase(phase);
         agent = fifo_agent #(DATA_WIDTH)::type_id::create("agent", this);
         scoreboard = fifo_scoreboard #(DATA_WIDTH, DEPTH)::type_id::create("scoreboard", this);
+        coverage_subscriber = fifo_coverage_subscriber #(DATA_WIDTH)::type_id::create(
+           "subscriber", this
+        );
     endfunction
 
     virtual function void connect_phase(uvm_phase phase);
         super.connect_phase(phase);
         agent.analysis_port.connect(scoreboard.analysis_imp);
+        agent.analysis_port.connect(coverage_subscriber.analysis_export);
     endfunction
 endclass
