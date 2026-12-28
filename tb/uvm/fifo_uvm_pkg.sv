@@ -11,6 +11,7 @@ package fifo_uvm_pkg;
     `include "uvm_macros.svh"
     `include "fifo_item.svh"
     `include "fifo_random_seq.svh"
+    `include "fifo_boundary_seq.svh"
     `include "fifo_driver.svh"
     `include "fifo_observation.svh"
     `include "fifo_monitor.svh"
@@ -20,5 +21,5 @@ package fifo_uvm_pkg;
     `include "fifo_env.svh"
     `include "fifo_base_test.svh"
     `include "fifo_random_test.svh"
-
+    `include "fifo_boundary_test.svh"
 endpackage

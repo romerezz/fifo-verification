@@ -2,6 +2,7 @@ VERILATOR ?= verilator
 UVM_HOME ?= $(HOME)/dv_workspace/libs/uvm-core
 DATA_WIDTH ?= 8
 DEPTH ?= 16
+TEST ?= fifo_random_test
 
 FLAGS := \
 	--timing \
@@ -40,4 +41,4 @@ sim-uvm:
 		--top-module fifo_uvm_tb \
 		--Mdir obj_dir/uvm \
 		$(SOURCES) tb/fifo_uvm_tb.sv
-	./obj_dir/uvm/Vfifo_uvm_tb
+	./obj_dir/uvm/Vfifo_uvm_tb +UVM_TESTNAME=$(TEST)
