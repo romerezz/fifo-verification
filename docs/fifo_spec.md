@@ -39,7 +39,10 @@ All read and write operations are evaluated on the rising edge of `clk`, based o
 
 - A write request is accepted when `wr_en` is asserted and the FIFO is not full.
 - A read request is accepted when `rd_en` is asserted and the FIFO is not empty.
-- Simultaneous read and write operations are supported when the FIFO is neither full nor empty.
+- When simultaneous read and write requests occur:
+    - If the FIFO is full, only the read is accepted.
+    - If the FIFO is empty, only the write is accepted.
+    - Otherwise, both operations are accepted.
 - Write requests while full and read requests while empty are ignored.
 - No bypass mechanism is supported.
 - Accepted read operations return data in the original insertion order.
@@ -47,7 +50,8 @@ All read and write operations are evaluated on the rising edge of `clk`, based o
 ### 4.2 Read Output Behavior
 
 - Upon an accepted read operation, `data_out` is updated with the oldest stored data entry and `rd_valid` is asserted.
-- When no read operation is accepted, `data_out` retains its previous value and `rd_valid` is deasserted.
+- When reset is not asserted and no read operation is accepted,
+`data_out` retains its previous value and `rd_valid` is deasserted.
 - The consumer must only interpret `data_out` as valid when `rd_valid` is asserted.
 
 ### 4.3 Status Flags

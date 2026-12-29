@@ -1,70 +1,46 @@
-# Synchronous FIFO – Verification Plan
+# Synchronous FIFO — Verification Plan
 
-## 1. Objective
+## Objective
 
-Verify the functional correctness of a parameterized synchronous FIFO according to its specification.
+Verify the functional correctness of a parameterized synchronous
+FIFO according to its design specification.
 
-## 2. Verification Strategy
+## Verification Strategy
 
-- Directed testing
 - Constrained-random testing
-- Queue-based reference model
-- Scoreboard-based checking
+- Directed boundary-condition testing
+- Queue-based reference model and scoreboard
 - SystemVerilog Assertions (SVA)
 - Functional coverage
-- Code coverage
+- Automated regression
 
-The reference model and scoreboard will operate at the external interface level. Internal assertions will complement black-box verification.
+## Verification Scenarios
 
-## 3. Test Scenarios
-
-| ID | Feature | Verification Goal |
-|---|---|---|
-| TC01 | Basic Write/Read | Verify successful write and read operations and FIFO ordering. |
-| TC02 | Overflow | Verify that writes to a full FIFO are rejected without data corruption. |
-| TC03 | Underflow | Verify that reads from an empty FIFO are rejected. |
-| TC04 | Simultaneous Operations | Verify concurrent read and write requests in empty, partially full, and full states. |
-| TC05 | Boundary Conditions | Verify transitions between empty, partially full, and full states. |
-| TC06 | Wrap Around | Verify correct operation across read and write pointer wrap-around. |
-| TC07 | Reset | Verify reset priority, output initialization, logical data flushing, and recovery. |
-| TC08 | Output Stability | Verify that data_out remains unchanged when no successful read or reset occurs. |
-| TC09 | Status Flags | Verify correctness and timing of full, empty, and rd_valid. |
-| TC10 | Data Integrity | Detect stuck-at faults, bit swapping, and unintended data overwrites using dedicated data patterns and sequences. |
-| TC11 | Parameterization | Verify functionality across representative legal parameter configurations. |
-| TC12 | Random Operations | Verify functionality under randomized data and operation sequences. |
-
-## 4. Data Patterns
-
-- All zeros
-- All ones
-- Walking ones
-- Distinct data values
-- Random data
-
-## 5. Parameter Configurations
-
-| Parameter | Values |
+| Feature | Verification Goal |
 |---|---|
-| DATA_WIDTH | 1, 8, 13, 64 |
-| DEPTH | 2, 4, 16, 128 |
+| Write and Read | Verify data integrity and FIFO ordering. |
+| Overflow and Underflow | Verify rejection of invalid operations. |
+| Simultaneous Operations | Verify concurrent requests across occupancy states. |
+| Boundary Conditions | Verify transitions between empty, partial and full states. |
+| Wrap-Around | Verify correct pointer wrap-around behavior. |
+| Reset | Verify reset priority, initialization and recovery. |
+| Output Stability | Verify data retention when no read is accepted. |
+| Status Flags | Verify full, empty and rd_valid behavior. |
+| Parameterization | Verify representative legal parameter configurations. |
 
-All 16 parameter combinations will be tested.
+## Functional Coverage
 
-## 6. Coverage Goals
+- Read and write request combinations across occupancy states.
+- FIFO occupancy transitions.
+- Request combinations during reset.
 
-- FIFO occupancy states and boundary transitions.
-- Read and write request combinations.
-- Successful and rejected operations.
-- Reset and recovery scenarios.
-- Pointer wrap-around.
-- Data patterns.
-- Parameter configurations.
-- RTL code coverage.
+## Completion Criteria
 
-## 7. Completion Criteria
+- All regression tests pass.
+- Zero scoreboard mismatches and assertion failures.
+- 100% merged coverage of the defined functional coverage bins.
 
-- All planned tests pass.
-- Zero scoreboard mismatches.
-- Zero assertion failures.
-- 100% of planned functional coverage bins are covered.
-- Code coverage results are reviewed and uncovered areas are justified.
+## Scope Limitations
+
+RTL code coverage, exhaustive parameter sweeps and dedicated
+data-pattern testing are outside the current project scope.
