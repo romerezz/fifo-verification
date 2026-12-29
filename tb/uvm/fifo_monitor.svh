@@ -42,6 +42,16 @@ class fifo_monitor #(parameter int DATA_WIDTH = 8)
             item.data_out = vif.data_out;
             item.rd_valid = vif.rd_valid;  
 
+            `uvm_info(
+                "FIFO_OBSERVATION",
+                $sformatf(
+                    {"Inputs (pre-update): rst=%0b wr_en=%0b rd_en=%0b data_in=%0h | ",
+                    "Outputs (post-update) full=%0b empty=%0b rd_valid=%0b data_out=%0h"},
+                    item.rst, item.wr_en, item.rd_en, item.data_in,
+                    item.full_after, item.empty_after, item.rd_valid, item.data_out
+                ),
+                UVM_HIGH
+            )
             analysis_port.write(item);
             -> observation_published;
         end

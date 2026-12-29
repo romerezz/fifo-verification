@@ -61,4 +61,11 @@ module fifo_uvm_tb;
         run_test("fifo_random_test");
 
     end
+
+    initial begin
+        if ($test$plusargs("DUMP_WAVES")) begin
+            $dumpfile("obj_dir/uvm/fifo.fst");
+            $dumpvars(0, fifo_uvm_tb);
+        end
+    end
 endmodule
